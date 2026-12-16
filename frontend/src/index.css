@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0a0a0a;
+  --bg-void: #0e0e0e;
+  --bg-rail: #141313;
+  --bg-panel: #1c1b1b;
+  --bg-card: #201f1f;
+  --bg-elevated: #2a2a2a;
+  --bg-hover: #353434;
+  --border-subtle: #262626;
+  --border-strong: #444748;
+  --text-primary: #ffffff;
+  --text-surface: #e5e2e1;
+  --text-secondary: #c4c7c8;
+  --text-muted: #8e9192;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-surface);
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Custom scrollbar matching Obsidian Command */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2e2e2e;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #444748;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
