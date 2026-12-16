@@ -1,3 +1,10 @@
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -66,10 +73,9 @@ async def catch_all(full_path: str):
 
 # Auto-run server when script is executed directly
 if __name__ == "__main__":
-    print("🔥 Starting ForgeML API Server...")
-    print("🌐 API available at: http://localhost:8000")
-    print("📖 API docs: http://localhost:8000/docs")
-    print("⚛️  Frontend available at: http://localhost:8000")
+    print("Starting ForgeML API Server...")
+    print("API available at: http://127.0.0.1:8000")
+    print("API docs:         http://127.0.0.1:8000/docs")
     print("Press Ctrl+C to stop the server")
     print("-" * 50)
 
@@ -79,9 +85,9 @@ if __name__ == "__main__":
             host="0.0.0.0",
             port=8000,
             reload=True,
-            reload_dirs=["."],
+            reload_dirs=["api", "core"],
             log_level="info"
         )
     except KeyboardInterrupt:
-        print("\n👋 ForgeML server stopped")
+        print("\nForgeML server stopped")
         sys.exit(0)
